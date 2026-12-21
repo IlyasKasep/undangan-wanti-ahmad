@@ -2,8 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://wanti-ahmad.muhammadilyassatriafauzan.web.id";
+  process.env.NEXT_PUBLIC_SITE_URL || "https://wanti-ahmad.bye-do.web.id";
 
 export const viewport: Viewport = {
   width: "device-width",

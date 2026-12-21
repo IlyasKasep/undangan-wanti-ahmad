@@ -47,13 +47,19 @@ export default function AdminDashboardClient({
   const [newPassword, setNewPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const [origin, setOrigin] = useState(
-    "https://wanti-ahmad.muhammadilyassatriafauzan.web.id",
-  );
+  const PRIMARY_DOMAIN = "https://wanti-ahmad.bye-do.web.id";
+  const [origin, setOrigin] = useState(PRIMARY_DOMAIN);
+  const [currentHostOrigin, setCurrentHostOrigin] = useState(PRIMARY_DOMAIN);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      setOrigin(window.location.origin);
+      setCurrentHostOrigin(window.location.origin);
+      const host = window.location.hostname;
+      if (host === "localhost" || host === "127.0.0.1" || host.endsWith("bye-do.web.id")) {
+        setOrigin(window.location.origin);
+      } else {
+        setOrigin(PRIMARY_DOMAIN);
+      }
     }
   }, []);
 
@@ -567,9 +573,25 @@ export default function AdminDashboardClient({
                 }}
               >
                 <span style={{ fontWeight: 600, color: "var(--espresso-soft)" }}>
-                  Format Link Undangan:
+                  Format Link ({origin.replace(/^https?:\/\//, "")}):
                 </span>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  {currentHostOrigin !== PRIMARY_DOMAIN ? (
+                    <button
+                      type="button"
+                      className="cms-btn cms-btn-sm cms-btn-outline"
+                      onClick={() =>
+                        setOrigin((prev) =>
+                          prev === PRIMARY_DOMAIN ? currentHostOrigin : PRIMARY_DOMAIN,
+                        )
+                      }
+                    >
+                      Ganti ke{" "}
+                      {origin === PRIMARY_DOMAIN
+                        ? currentHostOrigin.replace(/^https?:\/\//, "")
+                        : "wanti-ahmad.bye-do.web.id"}
+                    </button>
+                  ) : null}
                   <button
                     type="button"
                     className={`cms-btn cms-btn-sm ${

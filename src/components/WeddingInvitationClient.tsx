@@ -854,6 +854,22 @@ export default function WeddingInvitationClient({ settings, guestName }: Props) 
                 >
                   {settings.dateDisplay} • {settings.brideOrigin}
                 </p>
+                <p style={{ marginTop: 14, fontSize: "10.5px", color: "var(--text-muted)" }}>
+                  Digital Invitation by{" "}
+                  <a
+                    href="https://bye-do.web.id"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: "var(--mocha)",
+                      fontWeight: 700,
+                      textDecoration: "none",
+                      letterSpacing: "0.06em",
+                    }}
+                  >
+                    Bye-Do
+                  </a>
+                </p>
               </div>
             </div>
           </section>
